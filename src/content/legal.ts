@@ -15,7 +15,8 @@
 
 import { siteConfig } from "@/config/site";
 
-const address = siteConfig.contact.location;
+/** e.g. "8205 Aspen Glen CT, ... (US Address) and Office 2223, ... (UK Address)". */
+const address = siteConfig.contact.addresses.map((a) => `${a.address} (${a.label})`).join(" and ");
 const lastUpdated = "October 27, 2026";
 
 export type LegalBlock = string | { list: string[] };
@@ -44,7 +45,7 @@ export const privacyPolicy: LegalDoc = {
       id: "who-we-are",
       title: "Who we are",
       body: [
-        `This policy explains how Adtech, of ${address} ("Adtech", "we", "us"), handles personal information collected through this website. Adtech is responsible for that information.`,
+        `This policy explains how Adtech, with offices at ${address} ("Adtech", "we", "us"), handles personal information collected through this website. Adtech is responsible for that information.`,
         "For questions about this policy or your information, use the contact details at the end of this page.",
       ],
     },
@@ -178,7 +179,7 @@ export const terms: LegalDoc = {
       id: "about-these-terms",
       title: "About these terms",
       body: [
-        `These terms apply to your use of this website, which is operated by Adtech, of ${address}. By using the website you agree to them. If you do not agree, please do not use the website.`,
+        `These terms apply to your use of this website, which is operated by Adtech, with offices at ${address}. By using the website you agree to them. If you do not agree, please do not use the website.`,
         "Our [Privacy Policy](/privacy-policy) explains how we handle personal information.",
       ],
     },

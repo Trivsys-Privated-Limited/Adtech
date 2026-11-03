@@ -68,14 +68,17 @@ export function Contact({ index, titleAs: Title = "h2" }: SectionProps) {
               {siteConfig.contact.phone}
             </a>
           ) : null}
-          {siteConfig.contact.location ? (
-            <p className="mt-4 flex w-fit items-center gap-3 text-fg">
+          {siteConfig.contact.addresses.map(({ label, address }) => (
+            <p key={label} className="mt-4 flex w-fit items-center gap-3 text-fg">
               <span className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-ink-800 text-red-500">
                 <MapPin className="size-4" aria-hidden="true" />
               </span>
-              {siteConfig.contact.location}
+              <span>
+                <span className="block text-xs font-medium uppercase tracking-wider text-subtle">{label}</span>
+                {address}
+              </span>
             </p>
-          ) : null}
+          ))}
         </div>
 
         <div data-reveal suppressHydrationWarning style={{ "--reveal-delay": 1 } as CSSProperties}>

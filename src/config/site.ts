@@ -17,8 +17,11 @@ export const siteConfig = {
     email: "myadtech@gmail.com",
     /** Optional. Rendered only when set. */
     phone: "571-589-7200" as string | null,
-    /** Optional. Rendered only when set. Do not add a location that isn't real. */
-    location: "8205 Aspen Glen CT, Alexandria, VA 22309, United States" as string | null,
+    /** Office addresses, rendered with their labels. Do not add an address that isn't real. */
+    addresses: [
+      { label: "US Address", address: "8205 Aspen Glen CT, Alexandria, VA 22309, United States" },
+      { label: "UK Address", address: "Office 2223, 85 Dunstall Hill, Wolverhampton, WV6 0SR, United Kingdom" },
+    ] as { label: string; address: string }[],
   },
 
   /** Social profiles render only when a real URL is configured. */

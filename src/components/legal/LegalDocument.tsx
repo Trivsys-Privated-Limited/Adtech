@@ -167,12 +167,17 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
                     {siteConfig.contact.phone}
                   </a>
                 ) : null}
-                <p className="mt-3 flex w-fit items-center gap-3 text-fg">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-ink-900 text-red-500">
-                    <MapPin className="size-4" aria-hidden="true" />
-                  </span>
-                  <Inline text={siteConfig.contact.location ?? "{{TODO: registered business address}}"} />
-                </p>
+                {siteConfig.contact.addresses.map(({ label, address }) => (
+                  <p key={label} className="mt-3 flex w-fit items-center gap-3 text-fg">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-ink-900 text-red-500">
+                      <MapPin className="size-4" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-medium uppercase tracking-wider text-subtle">{label}</span>
+                      {address}
+                    </span>
+                  </p>
+                ))}
               </section>
             </article>
           </div>

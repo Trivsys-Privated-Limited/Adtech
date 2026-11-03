@@ -78,9 +78,11 @@ export function SiteFooter() {
                 </a>
               </li>
             ) : null}
-            {siteConfig.contact.location ? (
-              <li className="text-sm text-muted">{siteConfig.contact.location}</li>
-            ) : null}
+            {siteConfig.contact.addresses.map(({ label, address }) => (
+              <li key={label} className="text-sm text-muted">
+                <span className="font-medium text-fg">{label}:</span> {address}
+              </li>
+            ))}
           </ul>
           <Link
             href="/contact"

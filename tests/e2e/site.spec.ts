@@ -282,7 +282,9 @@ test.describe("legal pages", () => {
       // Every business detail is filled in, so the draft notice and "To confirm" badges are gone.
       await expect(page.getByText("Draft pending legal review")).toHaveCount(0);
       await expect(page.locator("[data-todo]")).toHaveCount(0);
-      await expect(page.locator("#contact-us")).toContainText("Alexandria, VA 22309");
+      await expect(page.locator("#contact-us")).toContainText("US Address8205 Aspen Glen CT, Alexandria, VA 22309");
+      await expect(page.locator("#contact-us")).toContainText("UK AddressOffice 2223, 85 Dunstall Hill, Wolverhampton, WV6 0SR");
+      await expect(page.locator("footer:visible")).toContainText("UK Address: Office 2223, 85 Dunstall Hill");
       // The table of contents jumps to sections on the same page.
       const toc = page.getByRole("navigation", { name: "On this page" });
       await toc.getByRole("link", { name: "Contact us" }).click();
