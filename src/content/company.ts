@@ -110,3 +110,7 @@ export const about = {
     { label: "Quality", text: "Tested, accessible and secure by default." },
   ],
 };
+
+/** A low-key mention shown only on the About page, under the About copy. */
+export const toolsNote =
+  "We also build smaller tools, including an Emulator, TV Tweaks, Testing Tools and a Terminal Viewer, and Parental Controls tools.";

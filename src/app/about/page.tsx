@@ -14,7 +14,7 @@ export const metadata = pageMetadata(
 export default function AboutPage() {
   return (
     <InnerPage>
-      <About titleAs="h1" />
+      <About titleAs="h1" showToolsNote />
       <WhyAdtech />
       <Process />
       <CtaBand />

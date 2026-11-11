@@ -201,6 +201,15 @@ test("contact API validates input and refuses to fake delivery", async ({ reques
   expect((await valid.json()).error).toBe("not_configured");
 });
 
+test("only the about page mentions Adtech's own tools", async ({ page }) => {
+  await gotoHydrated(page, "/about");
+  await expect(page.locator("#about:visible")).toContainText(
+    "Emulator, TV Tweaks, Testing Tools and a Terminal Viewer, and Parental Controls tools",
+  );
+  await gotoHydrated(page, "/");
+  await expect(page.locator("#about:visible")).not.toContainText("Emulator");
+});
+
 test("case study pages render and are labelled as concepts", async ({ page }) => {
   await gotoHydrated(page, "/");
   await page.getByRole("link", { name: "Fleet Operations Platform" }).click();

@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import { LogoMark } from "@/components/ui/Logo";
 import { Eyebrow, type SectionProps } from "@/components/ui/SectionHeading";
-import { about } from "@/content/company";
+import { about, toolsNote } from "@/content/company";
 
-export function About({ index, titleAs: Title = "h2" }: SectionProps) {
+/** `showToolsNote` adds a short mention of Adtech's own tools (About page only). */
+export function About({ index, titleAs: Title = "h2", showToolsNote = false }: SectionProps & { showToolsNote?: boolean }) {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y relative overflow-hidden border-t border-line">
       {/* Oversized brand mark as a quiet backdrop */}
@@ -23,6 +24,7 @@ export function About({ index, titleAs: Title = "h2" }: SectionProps) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          {showToolsNote ? <p className="mt-5 text-sm leading-relaxed text-subtle">{toolsNote}</p> : null}
           <dl className="mt-10 grid gap-6 sm:grid-cols-3">
             {about.pillars.map((pillar) => (
               <div key={pillar.label} className="border-t border-red-500/60 pt-4">
