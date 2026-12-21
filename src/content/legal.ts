@@ -45,7 +45,8 @@ export const privacyPolicy: LegalDoc = {
       id: "who-we-are",
       title: "Who we are",
       body: [
-        `This policy explains how Adtech, with offices at ${address} ("Adtech", "we", "us"), handles personal information collected through this website. Adtech is responsible for that information.`,
+        `This policy explains how Adtech, with offices at ${address} ("Adtech", "we", "us"), handles personal information collected through this website and our Zivo Player app. Adtech is responsible for that information.`,
+        "Adtech also offers Zivo Player, a media player and emulator app. Zivo Player is only a player: it does not provide, host or sell any content, and users play content from sources they add themselves and are responsible for having the right to access it. Any playlists, links or login details added in the app stay on the user's device, and we only use limited technical information, such as device type and app version, to activate the app and provide support.",
         "For questions about this policy or your information, use the contact details at the end of this page.",
       ],
     },
